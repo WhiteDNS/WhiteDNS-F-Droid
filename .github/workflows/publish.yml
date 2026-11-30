@@ -61,7 +61,7 @@ jobs:
           config = {
               "repo_url": os.environ["PAGES_URL"].rstrip("/") + "/fdroid/repo",
               "repo_name": "WhiteDNS",
-              "repo_description": "Official Android builds of WhiteAesther, WhiteVPN and WhiteDNS.",
+              "repo_description": "Official Android builds of WhiteAesther, WhiteVPN, WhiteDNS and WhiteGame.",
               "archive_older": 0,
               "keystore": os.environ["FDROID_KEYSTORE"],
               "repo_keyalias": "whitedns-fdroid",
@@ -79,7 +79,7 @@ jobs:
           apk_count="$(find repo -maxdepth 1 -type f -name '*.apk' | wc -l)"
           fdroid update --create-metadata --rename-apks
           test -s repo/entry.jar
-          jq -e '.packages | keys == ["com.whitedns.vpn", "com.whitedns.whiteaesther", "shop.whitedns.client"]' repo/index-v2.json
+          jq -e '.packages | keys == ["com.whitedns.vpn", "com.whitedns.whiteaesther", "com.whitegame.app", "shop.whitedns.client"]' repo/index-v2.json
           jq -e --argjson count "$apk_count" '[.packages[].versions[]] | length == $count' repo/index-v2.json
           jq -e 'all(.packages[].metadata; .authorWebSite == "https://t.me/WhiteDnsAdmin" and .donate == ["https://whitedns.online/"] and .sourceCode and .issueTracker and .changelog)' repo/index-v2.json
           fingerprint="$(keytool -exportcert -alias whitedns-fdroid -keystore "$FDROID_KEYSTORE" -storepass:env FDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"

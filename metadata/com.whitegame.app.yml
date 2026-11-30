@@ -1,0 +1,18 @@
+AuthorName: WhiteDNS
+AuthorWebSite: https://t.me/WhiteDnsAdmin
+WebSite: https://whitedns.online/tools/whitegame/
+SourceCode: https://github.com/WhiteDNS/whitegame
+IssueTracker: https://github.com/WhiteDNS/whitegame/issues
+Changelog: https://github.com/WhiteDNS/whitegame/releases
+Summary: Gaming VPN client and network optimizer
+Description: |
+  WhiteGame measures your route first, then connects the tunnel, DNS and relay that are fastest for your games.
+
+  * WireGuard, AmneziaWG and Xray (VLESS, VMess, Trojan, Shadowsocks)
+  * Live ping to the servers of the game you follow, every 2 seconds through the tunnel
+  * Automatic failover to the next fastest saved tunnel, and a competitive mode that tunnels only your games
+  * DNS scanner with primary and secondary DNS
+  * Cloudflare WARP profiles with endpoint scanning
+  * Share the tunnel with PlayStation and PCs over Wi-Fi
+  * English and Persian interface
+Donate: https://whitedns.online/

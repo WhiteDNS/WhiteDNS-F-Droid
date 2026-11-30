@@ -7,11 +7,11 @@
   </a>
 </p>
 
-Install and update WhiteAesther, WhiteVPN and WhiteDNS Android from a single repository in F-Droid. Open the setup page on your Android device and tap the button to add the repository.
+Install and update WhiteAesther, WhiteVPN, WhiteDNS Android and WhiteGame from a single repository in F-Droid. Open the setup page on your Android device and tap the button to add the repository.
 
 The workflow checks GitHub Releases every six hours and can also run manually. It verifies each stable APK's digest, package ID, release certificate, architecture and version code before publishing on GitHub Pages. F-Droid selects a smaller APK compatible with the device. The index includes up to three stable releases per app within the Pages size limit. The current releases take priority, followed by the most recent historical release for each app. Older releases from before the ABI version-code migration use their verified universal APK.
 
-The app listings are maintained in `metadata/`. The website and Telegram links there are shared across all three apps.
+The app listings are maintained in `metadata/`. The website and Telegram links there are shared across all apps.
 
 A separate monthly job records a maintenance commit so GitHub keeps running the schedule when this repository is otherwise idle.
 

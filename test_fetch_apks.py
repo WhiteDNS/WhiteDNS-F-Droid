@@ -54,6 +54,27 @@ class ReleaseSelectionTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "historical APKs must rank below"):
             self.release("v1.7.1", ("universal",), [91], 91)
 
+    def test_whitegame_switches_from_universal_to_per_abi_codes(self):
+        app = fetcher.APPS[3]
+        self.assertEqual(app[1], "com.whitegame.app")
+        abis = tuple(fetcher.ABI_CODES)
+
+        def fetch(tag, codes, newer_code=None):
+            release = {"draft": False, "prerelease": False, "tag_name": tag,
+                       "assets": [{"name": f"WhiteGame-{tag[1:]}-{abi}.apk", "digest": "sha256:" + "a" * 64}
+                                  for abi in (*abis, "universal")]}
+            assets = fetcher.release_assets(app[0], release, app[3], app[5])
+            observed = iter(codes)
+            with TemporaryDirectory() as work, patch.object(fetcher, "download_apk",
+                                                            side_effect=lambda *args: (args[3].touch(), next(observed))[1]):
+                return fetcher.fetch_apks(*app, Path(work), release, assets, newer_code)
+
+        self.assertEqual(fetch("v7.3.2", [7003002]), 7003002)
+        self.assertEqual(fetch("v7.3.1", [7003001], 70030031), 7003001)
+        self.assertEqual(fetch("v7.3.3", [70030031, 70030032, 70030033, 70030034]), 70030031)
+        with self.assertRaisesRegex(SystemExit, "incompatible APK version codes"):
+            fetch("v7.3.3", [7003003] * 4)
+
     def test_history_excludes_prereleases_and_keeps_two_stable_versions(self):
         releases = [{"tag_name": tag, "draft": False, "prerelease": early} for tag, early in (
             ("v1.7.1", False), ("v1.8.2", False), ("v1.9.0", False),

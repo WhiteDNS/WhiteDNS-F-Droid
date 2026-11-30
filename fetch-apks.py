@@ -21,6 +21,9 @@ APPS = (
     ("WhiteDNS-Android", "shop.whitedns.client",
      "60b38f8049880e422f99733978c5cbad2134dfbf0029684e3bf5828084527628",
      "1.6.16", 40, tuple(ABI_CODES)),
+    ("whitegame", "com.whitegame.app",
+     "5cf0a0e8eacf63ba83a43c47c93ceedbdf93cfac5a7b3cafdfd4e4814d027d5b",
+     "v7.3.2", 7003002, tuple(ABI_CODES)),
 )
 
 
